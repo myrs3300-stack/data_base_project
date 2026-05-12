@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<AnchorPane prefHeight="446.0" prefWidth="1000" stylesheets="@dashboard.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.smartacademy.UserScreenController">
+    <ImageView fitHeight="450.0" fitWidth="1000.0" pickOnBounds="true" preserveRatio="false">
+        <image>
+            <Image url="@image/555.png" />
+        </image>
+    </ImageView>
+
+           <GridPane alignment="CENTER" hgap="22" layoutX="74.0" layoutY="107.0" vgap="22">
+
+               <Button fx:id="studentsButton" onAction="#goto_student" styleClass="dashboard-button" text="Students" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+               <Button fx:id="instructorsButton" onAction="#goto_instructor" styleClass="dashboard-button" text="Instructors" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+               <Button fx:id="coursesButton" onAction="#goto_course" styleClass="dashboard-button" text="Courses" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+               <Button fx:id="enrollmentButton" onAction="#goto_eno" styleClass="dashboard-button" text="Enrollment" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+
+               <Button fx:id="scheduleButton" onAction="#goto_sh" styleClass="dashboard-button" text="Schedule" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+               <Button fx:id="examsButton" onAction="#goto_ex" styleClass="dashboard-button" text="Exams" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+               <Button fx:id="paymentsButton" onAction="#goto_py" styleClass="dashboard-button" text="Payments" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+      <Button onAction="#goto_class" styleClass="dashboard-button" text="Classroom" GridPane.columnIndex="4" GridPane.rowIndex="2" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints maxHeight="116.80000610351563" minHeight="98.39999694824219" prefHeight="98.39999694824219" />
+         <RowConstraints maxHeight="92.00000305175783" minHeight="73.59999389648439" prefHeight="92.00000305175783" />
+      </rowConstraints>
+
+           </GridPane>
+
+            <Button fx:id="exitButton" layoutX="418.0" layoutY="354.0" onAction="#exit" styleClass="exit-button" text="Exit" />
+
+</AnchorPane>

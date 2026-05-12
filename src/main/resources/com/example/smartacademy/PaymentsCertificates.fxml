@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="786.0" prefWidth="1196.0" stylesheets="@sy.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.smartacademy.PaymentsCertificatesController">
+   <ImageView fitHeight="812.0" fitWidth="1245.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+         <Image url="@image/555.png" />
+      </image>
+   </ImageView>
+    <VBox maxHeight="-Infinity" maxWidth="-Infinity" spacing="15" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+
+        <HBox spacing="20" stylesheets="@sy.css">
+            <Button onAction="#goto_main" prefWidth="130" text="&lt;&lt; Go To Main" />
+
+            <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Payments and Certificates Management" />
+        </HBox>
+
+        <HBox maxHeight="-Infinity" maxWidth="-Infinity" spacing="20" VBox.vgrow="ALWAYS">
+
+            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="654.0" prefWidth="261.0" spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 12, 0, 0, 3);">
+
+                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Payment Form" />
+
+                <Label text="Student" />
+                <ComboBox fx:id="studentComboBox" prefWidth="280" promptText="Select Student" />
+
+                <Label text="Amount" />
+                <TextField fx:id="amountField" promptText="Example: 150" />
+
+                <Label text="Payment Date" />
+                <DatePicker fx:id="paymentDatePicker" prefWidth="280" />
+
+                <Label text="Payment Method" />
+                <ComboBox fx:id="paymentMethodComboBox" prefWidth="280" promptText="Select Method" />
+
+                <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 10 0 0 0;" text="Certificate Section" />
+
+                <Label text="Certificate Type" />
+                <ComboBox fx:id="certificateTypeComboBox" prefWidth="280" promptText="Select Certificate Type" />
+
+                <Label text="Issue Date" />
+                <DatePicker fx:id="issueDatePicker" prefWidth="280" />
+
+                <Label text="Certificate Status" />
+                <ComboBox fx:id="certificateStatusComboBox" prefWidth="280" promptText="Select Status" />
+
+                <HBox spacing="8">
+                    <Button onAction="#addRecord" prefWidth="85" text="Add" />
+
+                    <Button onAction="#updateRecord" prefWidth="85" text="Update" />
+
+                    <Button onAction="#deleteRecord" prefWidth="85" text="Delete" />
+                </HBox>
+
+                <Button onAction="#clearFields" prefWidth="280" text="Clear Fields" />
+
+                <Label fx:id="messageLabel" textFill="red" wrapText="true" />
+
+            </VBox>
+
+            <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 12, 0, 0, 3);" HBox.hgrow="ALWAYS">
+
+                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Payments and Certificates Records" />
+
+                <HBox spacing="10">
+                    <TextField fx:id="searchField" prefWidth="300" promptText="Search..." />
+
+                    <Button onAction="#searchRecord" prefWidth="90" text="Search" />
+
+                    <Button onAction="#refreshTable" prefWidth="90" text="Refresh" />
+                </HBox>
+
+                <TableView fx:id="paymentsCertificatesTable" prefHeight="535.0" prefWidth="1024.0" VBox.vgrow="ALWAYS">
+
+                    <columns>
+                        <TableColumn fx:id="studentColumn" prefWidth="160" text="Student" />
+
+                        <TableColumn fx:id="amountColumn" prefWidth="90" text="Amount" />
+
+                        <TableColumn fx:id="paymentDateColumn" prefWidth="120" text="Payment Date" />
+
+                        <TableColumn fx:id="methodColumn" prefWidth="120" text="Method" />
+
+                        <TableColumn fx:id="certificateTypeColumn" prefWidth="150" text="Certificate" />
+
+                        <TableColumn fx:id="issueDateColumn" prefWidth="120" text="Issue Date" />
+
+                        <TableColumn fx:id="statusColumn" prefWidth="100" text="Status" />
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+
+</AnchorPane>

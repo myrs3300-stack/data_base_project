@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="484.0" prefWidth="820.0" stylesheets="@sy.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.smartacademy.loginController">
+
+    <children>
+
+        <ImageView fitHeight="577.0" fitWidth="853.0" layoutX="-1.0" layoutY="-72.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@image/Login.png" />
+            </image>
+        </ImageView>
+
+        <Label layoutX="536.0" layoutY="80.0" text="Login">
+            <font>
+                <Font size="28.0" />
+            </font>
+        </Label>
+
+        <Label fx:id="WrongLogin" layoutX="475.0" layoutY="122.0" prefHeight="22.0" prefWidth="220.0" textFill="#ff0909" />
+
+        <Label layoutX="426.0" layoutY="159.0" text="User name">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+
+        <TextField fx:id="user" layoutX="504.0" layoutY="156.0" prefHeight="26.0" prefWidth="150.0" promptText="Username" />
+
+        <Label layoutX="429.0" layoutY="202.0" text="Password">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+
+        <PasswordField fx:id="password" layoutX="504.0" layoutY="199.0" prefHeight="26.0" prefWidth="150.0" promptText="Password" />
+
+        <Button fx:id="LoginButton" layoutX="504.0" layoutY="248.0" mnemonicParsing="false" onAction="#loginClick" prefHeight="30.0" prefWidth="150.0" text="Login" />
+
+        <Button fx:id="addUserButton" layoutX="504.0" layoutY="292.0" mnemonicParsing="false" onAction="#AddUser" prefHeight="30.0" prefWidth="150.0" text="Add User" />
+
+        <Button fx:id="forgotPasswordButton" layoutX="504.0" layoutY="336.0" mnemonicParsing="false" onAction="#forgotPassword" prefHeight="30.0" prefWidth="150.0" text="Forgot Password?" />
+
+    </children>
+
+</AnchorPane>

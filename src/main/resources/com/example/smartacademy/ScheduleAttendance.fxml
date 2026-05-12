@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="621.0" prefWidth="1080.0" stylesheets="@sy.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.smartacademy.ScheduleAttendanceController">
+    <ImageView fitHeight="621.0" fitWidth="1080.0" pickOnBounds="true" preserveRatio="false">
+        <image>
+            <Image url="@image/555.png" />
+        </image>
+    </ImageView>
+
+           <Label layoutX="210.0" layoutY="26.0" styleClass="title-label" text="Schedule and Attendance Management" />
+   <Button layoutX="14.0" layoutY="26.0" mnemonicParsing="false" onAction="#goto_main" text="&lt;&lt; go to main" />
+    <VBox layoutX="14.0" layoutY="64.0" prefHeight="542.0" prefWidth="930.0" spacing="20" AnchorPane.bottomAnchor="64.79999999999995" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="57.19999999999993" AnchorPane.topAnchor="64.0">
+
+        <HBox spacing="20">
+
+            <VBox prefWidth="330.0" spacing="15" styleClass="form-card">
+                <padding>
+                    <Insets bottom="25" left="25" right="25" top="25" />
+                </padding>
+
+                <Label styleClass="section-title" text="Schedule Details" />
+
+                <Label styleClass="field-label" text="Date" />
+                <DatePicker fx:id="datePicker" prefWidth="280" />
+
+                <Label styleClass="field-label" text="Time" />
+                <TextField fx:id="timeField" promptText="Example: 10:30 AM" />
+
+                <Label styleClass="field-label" text="Duration" />
+                <TextField fx:id="durationField" promptText="Example: 2 Hours" />
+
+                <Label styleClass="field-label" text="Course" />
+                <ComboBox fx:id="courseComboBox" prefWidth="280" promptText="Select Course" />
+
+                <Label styleClass="field-label" text="Attendance Status" />
+
+                <HBox spacing="20">
+                    <RadioButton fx:id="presentRadio" text="Present" />
+                    <RadioButton fx:id="absentRadio" text="Absent" />
+                </HBox>
+
+                <HBox prefHeight="35.0" prefWidth="182.0" spacing="12" styleClass="button-row">
+                    <Button fx:id="addButton" onAction="#addSchedule" prefHeight="34.0" prefWidth="84.0" text="Add" />
+                    <Button fx:id="updateButton" onAction="#updateSchedule" prefHeight="33.0" prefWidth="83.0" text="Update" />
+                    <Button fx:id="deleteButton" onAction="#deleteSchedule" prefHeight="33.0" prefWidth="82.0" text="Delete" />
+                </HBox>
+
+                <Button fx:id="clearButton" maxWidth="Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#clearFields" prefHeight="38.0" prefWidth="262.0" styleClass="clear-button" text="Clear Fields" />
+            </VBox>
+
+            <VBox minWidth="-Infinity" prefHeight="528.0" prefWidth="694.0" spacing="15" styleClass="table-card" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="25" left="25" right="25" top="25" />
+                </padding>
+                 <Label styleClass="section-title" text="Attendance Records" />
+            <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchSchedule" text="search" />
+                 <TextField fx:id="searchField" prefWidth="220" promptText="Search..." />
+
+                <TableView fx:id="attendanceTable" prefHeight="397.0" prefWidth="605.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="dateColumn" prefWidth="117.59997797012329" text="Date" />
+                        <TableColumn fx:id="timeColumn" prefWidth="119.99996185302734" text="Time" />
+                        <TableColumn fx:id="durationColumn" prefWidth="134.4000244140625" text="Duration" />
+                        <TableColumn fx:id="courseColumn" prefWidth="126.39996337890625" text="Course" />
+                        <TableColumn fx:id="statusColumn" prefWidth="143.19992065429688" text="Status" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </HBox>
+    </VBox>
+
+</AnchorPane>
